@@ -1,0 +1,177 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+*{
+    box-sizing: border-box;
+}
+body{
+    width: 100vw;
+    height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Roboto", sans-serif;
+}
+section{
+    width: 50%;
+    border: 1px solid #cccccc;
+    max-width: 230px;
+    display: flex;
+    flex-direction: column; 
+    gap: 5px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+.yellow{
+    background-color: #FFDC40;
+    width: 100%;
+    height: 2.5vh;    
+}
+img{
+    width: 3vw;
+    max-width: 13px;
+}
+
+img:not(:first-child){
+    display: none;
+}
+h1{
+    font-size: clamp(16px,calc(16px + 8*((100vw - 320px)/1780)),24px);
+    text-align: center;
+    margin-top: 6px;
+}/*font-size: clamp(
+    MIN_FONT,
+    calc(MIN_FONT + (MAX_FONT - MIN_FONT) * ((100vw - MIN_SCREEN) / (MAX_SCREEN - MIN_SCREEN))),
+    MAX_FONT
+);
+*/
+
+.input-div,.sort-images{
+    width: 90%;
+    display: flex;
+    justify-content: flex-end;
+    position: relative;
+}
+input{
+    width: 85%;
+    padding: 0.3vw 0;
+    outline: none;
+    padding-right: 25px;
+    box-sizing: border-box;
+    border-radius: 5px;
+    border: 1px solid #cccccc;
+    font-size: clamp(9px,calc(9px + 7*((100vw - 320px)/1780)),16px);
+    box-sizing: border-box;
+    height: 24px;   
+}
+.sort-images{
+    width: 87%;
+}
+
+.x-images{
+    position: absolute; 
+    right: 10px;       
+    top: 50%;           
+    transform: translateY(-50%); 
+    display: flex;
+    align-items: center;
+}
+
+.btns{
+    width: 90%;
+    display: flex;
+    justify-content: center;
+    margin-top: 1vw;
+    margin-bottom: 2vw;
+    margin-left: 10px;
+}
+.mini-btns-div{
+    position: relative;
+    width: 50%;
+    height: 22px;
+    max-width: 170px;
+
+}
+.add-btn{
+    width: 100%;
+    border-radius: 50px;
+    border: none;
+    height: 100%;
+    color: white;
+    background-color: #833AE0;
+    font-size: clamp(9px,calc(9px + 7*((100vw - 320px)/1780)),16px);
+    text-align: center;
+}
+.plus-btn{
+    position: absolute;
+    left: 0;           
+    top: 0;             
+    bottom: 0;         
+    width: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50px;
+    border: none;
+    height: 100%;
+    color: white;
+    background-color: rgb(255, 255, 255, 0.2);
+    font-size: clamp(9px,calc(9px + 7*((100vw - 320px)/1780)),16px);
+    text-align: center;
+    
+
+}
+
+@media (min-width:768px){
+    body{
+    height: 80vh;
+}
+    section{
+        max-width: 350px;
+        height: 290px;
+        gap: 6%;
+    }
+
+    .yellow{
+        height: 4.5vh;
+    }
+    h1{
+        font-size: clamp(25px,calc(25px + 7*((100vw - 320px)/1780)),32px);
+    }
+    input{
+        height: 35px;  
+    }
+    .btns{
+        display: flex;
+        align-items:  center;
+    }
+    .mini-btns-div{
+        width: 40%;
+        height: 40px;   
+    }
+    .plus-btn{
+        width: 40px;
+    }
+    .plus-btn,input,.add-btn{
+        font-size: clamp(13px,calc(13px + 5*((100vw - 320px)/1780)),18px);
+    }
+    img{
+    width: 4vw;
+    max-width: 21px;
+    }
+.sort-images{
+    margin-bottom: -10px;
+    }
+}
+
+@media (min-width:1024px){
+    section{
+        max-width: 500px;
+        height: 320px;
+        gap: 6%;
+    }
+    input{
+        height: 40px;  
+    }
+    .plus-btn{
+        width: 50px;
+    }
+}
