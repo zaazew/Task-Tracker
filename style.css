@@ -3,12 +3,13 @@
     box-sizing: border-box;
 }
 body{
-    width: 100vw;
-    height: 60vh;
+    width: 100%;
+    min-height: 60vh;
     display: flex;
     align-items: center;
     justify-content: center;
     font-family: "Roboto", sans-serif;
+    
 }
 section{
     width: 50%;
@@ -23,7 +24,8 @@ section{
 .yellow{
     background-color: #FFDC40;
     width: 100%;
-    height: 2.5vh;    
+    height: 2.5vh; 
+    flex-shrink: 0;
 }
 img{
     width: 3vw;
@@ -49,10 +51,11 @@ h1{
     display: flex;
     justify-content: flex-end;
     position: relative;
+
 }
 input{
     width: 85%;
-    padding: 0.3vw 0;
+    padding: 0.3vw;
     outline: none;
     padding-right: 25px;
     box-sizing: border-box;
@@ -119,6 +122,71 @@ input{
     
 
 }
+.to-do-list{
+    display: none;
+    width: 76%;
+    border: 1px solid #cccccc; 
+    border-radius: 5px;    
+    padding: 0;
+    margin-top: 10px;
+    margin-left: min(7vw, 31px); /*25px*/
+}
+
+.todo-item{
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    border: none;
+    padding: 5px 5px;
+    margin-left: 2px;
+    font-size: clamp(9px,calc(9px + 7*((100vw - 320px)/1780)),16px);
+
+}
+
+.itemX-btn{
+    width: 11px;
+    display: block !important;
+}
+
+.move{
+    margin-bottom: -15px; 
+    position: relative; 
+    z-index: 10; 
+}
+
+.x-images:hover .notpurple-x{
+      display: none;
+}
+.x-images:hover .purple-x{
+      display: block;
+}
+
+
+.sort-images:hover .sort1{
+      display: none;
+}
+
+.sort-images:hover .sort2{
+      display: block;
+}
+
+
+.sort-images.reverse .sort1,.sort-images.reverse .sort2{
+    display: none; 
+}
+.sort-images.reverse .sort3{
+    display: block;
+}
+.sort-images.reverse:hover .sort3{
+    display: none;
+}
+.sort-images.reverse:hover .sort4{
+    display: block;
+}
+
+
+
+
 
 @media (min-width:768px){
     body{
@@ -126,22 +194,27 @@ input{
 }
     section{
         max-width: 350px;
-        height: 290px;
+        min-height: 290px;
+        height: auto;
         gap: 6%;
     }
 
     .yellow{
         height: 4.5vh;
+ 
+
     }
     h1{
+        margin-top: 1.5vw;
         font-size: clamp(25px,calc(25px + 7*((100vw - 320px)/1780)),32px);
     }
-    input{
+    input, .todo-item{
         height: 35px;  
     }
     .btns{
         display: flex;
         align-items:  center;
+        margin-top: 4vw;
     }
     .mini-btns-div{
         width: 40%;
@@ -150,28 +223,151 @@ input{
     .plus-btn{
         width: 40px;
     }
-    .plus-btn,input,.add-btn{
+    .plus-btn,input,.add-btn,.todo-item{
         font-size: clamp(13px,calc(13px + 5*((100vw - 320px)/1780)),18px);
     }
-    img{
+    img, .itemX-btn{
     width: 4vw;
     max-width: 21px;
     }
-.sort-images{
-    margin-bottom: -10px;
+    .sort-images{
+    margin-bottom: 10px;
+    }
+    .to-do-list{
+        margin-left: 6vw;
+    }
+    .sort-images.sort-bottom {
+        margin-bottom: -3px;
     }
 }
+/* -----sinir pozucu----- */
+@media (min-width:830px){
+        .to-do-list{
+        margin-left: 5.6vw;
+    }
+
+}
+@media (min-width:880px){
+        .to-do-list{
+        margin-left: 5.4vw;
+    }
+
+}
+@media (min-width:955px){
+        .to-do-list{
+        margin-left: 5vw;
+    }
+
+}
+@media (min-width:1000px){
+        .to-do-list{
+        margin-left: 4.7vw;
+    }
+
+}
+/* ----------------------------- */
 
 @media (min-width:1024px){
     section{
         max-width: 500px;
-        height: 320px;
+        min-height: 380px;
         gap: 6%;
     }
-    input{
+    h1{
+        margin-top: 2vw;
+        margin-bottom: 5vw;
+    }
+    input, .todo-item{
         height: 40px;  
     }
     .plus-btn{
         width: 50px;
     }
+    .to-do-list{
+        margin-left: 6.5vw;
+    }
+
+
 }
+@media (min-width:1200px){
+        h1{
+        margin-top: 1.5vw;
+        margin-bottom: 3vw;
+    }
+
+}
+@media (min-width:1600px){
+    .btns{
+        margin-top: 2vw;
+    }
+
+}
+
+/* -----sinir pozucu x 10000000000000000000000000000000000000000sonsuzluq----- */
+@media (min-width:1083px){
+        .to-do-list{
+        margin-left: 6.2vw;
+    }
+
+}
+@media (min-width:1135px){
+        .to-do-list{
+        margin-left: 5.9vw;
+    }
+
+}
+@media (min-width:1200px){
+        .to-do-list{
+        margin-left: 5.4vw;
+    }
+
+}
+@media (min-width:1340px){
+        .to-do-list{
+        margin-left: 4.9vw;
+    }
+
+}
+@media (min-width:1443px){
+        .to-do-list{
+        margin-left: 4.7vw;
+    }
+
+}
+@media (min-width:1560px){
+        .to-do-list{
+        margin-left: 4.3vw;
+    }
+
+}
+@media (min-width:1660px){
+        .to-do-list{
+        margin-left: 4vw;
+    }
+
+}
+@media (min-width:1760px){
+        .to-do-list{
+        margin-left: 3.8vw;
+    }
+
+}
+@media (min-width:1860px){
+        .to-do-list{
+        margin-left: 3.6vw;
+    }
+
+}
+@media (min-width:1960px){
+        .to-do-list{
+        margin-left: 3.4vw;
+    }
+
+}
+@media (min-width:2080px) and (max-width:2100px){
+        .to-do-list{
+        margin-left: 3.3vw;
+    }
+
+}
+/*------------------------------------------------------------------------------------------*/
